@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لعبة الفالنتاين 💖</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Tahoma', sans-serif;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    text-align:center;
+    direction:rtl;
+    overflow:hidden;
+}
+
+.page{
+    display:none;
+    height:100vh;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:20px;
+    opacity:0;
+    transition:opacity 0.8s ease;
+}
+
+.page.active{
+    display:flex;
+    opacity:1;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    background:#ff4b5c;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+input{
+    padding:10px;
+    border-radius:10px;
+    border:none;
+    margin-top:15px;
+}
+
+.hearts{
+    font-size:60px;
+    animation:beat 1s infinite;
+}
+
+@keyframes beat{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+.result{
+    margin-top:15px;
+    font-weight:bold;
+    font-size:18px;
+}
+
+/* الصفحة الأخيرة */
+.finalPage{
+    background:#fff0f5;
+    position:relative;
+    overflow:hidden;
+}
+
+.small-heart{
+    position:absolute;
+    color:red;
+    font-size:18px;
+    opacity:0.5;
+    animation:float 8s linear infinite;
+}
+
+@keyframes float{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-10vh);}
+}
+
+.specialMessage{
+    max-width:800px;
+    line-height:1.8;
+    font-size:18px;
+    opacity:0;
+    animation:slideDown 2s forwards;
+}
+
+@keyframes slideDown{
+    from{transform:translateY(-40px); opacity:0;}
+    to{transform:translateY(0); opacity:1;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- الصفحة الأولى -->
+<div class="page active" id="page1">
+    <div class="hearts">💖💖</div>
+    <h2>نورتي لعبة الفالنتاين من تصميمي حبيبتي شهد هذه اسالة جاوبي عنها وانبسطي حبي</h2>
+    <button onclick="goTo('page2')">التالي</button>
+</div>
+
+<!-- السؤال الأول -->
+<div class="page" id="page2">
+    <h2>مين اجمل بنت بالدنيا؟</h2>
+    <input type="text" id="q1">
+    <button onclick="check1()">تحقق</button>
+    <div class="result" id="r1"></div>
+    <button onclick="goTo('page3')">السؤال التالي</button>
+</div>
+
+<!-- السؤال الثاني -->
+<div class="page" id="page3">
+    <h2>أكثر نوع ورد تحبه وردتي ونور عيني؟</h2>
+    <button onclick="check2('الجوري')">الجوري</button>
+    <button onclick="check2('بيبي روز')">بيبي روز</button>
+    <button onclick="check2('التوليب')">التوليب</button>
+    <div class="result" id="r2"></div>
+    <button onclick="goTo('page4')">السؤال التالي</button>
+</div>
+
+<!-- السؤال الثالث -->
+<div class="page" id="page4">
+    <h2>وش أكثر نوع قهوة تحبه حبيبتي؟</h2>
+    <button onclick="check3('في سقستي حار')">في سقستي حار</button>
+    <button onclick="check3('اسبريسو')">اسبريسو</button>
+    <button onclick="check3('في سقستي بارد')">في سقستي بارد</button>
+    <div class="result" id="r3"></div>
+    <button onclick="showResults()">عرض النتائج</button>
+</div>
+
+<!-- النتائج -->
+<div class="page" id="resultsPage">
+    <h2 id="finalResult"></h2>
+    <button onclick="goTo('specialPage')">التالي</button>
+</div>
+
+<!-- رسالة خاصة -->
+<div class="page" id="specialPage">
+    <h2>رسالة خاصة لك 💌</h2>
+    <button onclick="goTo('finalPage')">اكشف الرسالة</button>
+</div>
+
+<!-- الصفحة الأخيرة -->
+<div class="page finalPage" id="finalPage">
+
+    <button onclick="openSong()">تشغيل الأغنية 🎵</button>
+
+    <div class="specialMessage">
+    يوم حب ماهوب يوم محدد لان معك الايام كلها حب احب حياتي معك احب اللحظات والايام اللي عشتها وانا معك احبك لانك انتي الوحيدة اللي حسيت ان حياتي احلى معها احبك لانك انتي الوحيدة اللي تستاهل كل شي حلو انتي يا نظر عيني كل الحياة معك حب اعرف اني قصرت معك كثير وانتي تستاهلي اكثر لكن ابشري باللي يطيب خاطرك ياروحي من كثر حبي لك بسوي كل شي مستحيل عشانك بالنهاية حبيت اقولك احبك والله يا شهد الله يكتب لنا حياة سوا يارب الله يحفظك ويديمك لي طول عمري 💖
+    </div>
+
+</div>
+
+<script>
+
+let score = 0;
+
+function goTo(id){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+function check1(){
+    let answer = document.getElementById('q1').value.trim();
+    if(answer === "شهد"){
+        document.getElementById('r1').innerHTML="❤❤ صحححح علييكك, احببببككك";
+        score++;
+    }else{
+        document.getElementById('r1').innerHTML="❤اممم خطأ بس برضو اموت فيك";
+    }
+}
+
+function check2(ans){
+    if(ans === "بيبي روز"){
+        document.getElementById('r2').innerHTML="❤❤ صحححح علييكك, احببببككك";
+        score++;
+    }else{
+        document.getElementById('r2').innerHTML="❤اممم خطأ بس برضو اموت فيك";
+    }
+}
+
+function check3(ans){
+    if(ans === "في سقستي بارد"){
+        document.getElementById('r3').innerHTML="❤❤ صحححح علييكك, احببببككك";
+        score++;
+    }else{
+        document.getElementById('r3').innerHTML="❤اممم خطأ بس برضو اموت فيك";
+    }
+}
+
+function showResults(){
+    let message="";
+    if(score===1){
+        message="ما تحتاجي تجاوبي عشان تفوزي بجايزة افضل واجمل بنت عرفتها بحياتي";
+    }else if(score===2){
+        message="قربتييي تجاوبينها كلها صحح لكن برضو فزتي بجايزة افضل واجمل بنت الكون كله";
+    }else if(score===3){
+        message="فزتي بجائزة احلى بنت بالكون كله يا نور عيني";
+    }else{
+        message="النقاط ما تحدد مدى حبك لي لان احبك لدرجة ما تتخيليها";
+    }
+
+    document.getElementById('finalResult').innerHTML=message;
+    goTo('resultsPage');
+}
+
+function openSong(){
+    window.open("https://youtu.be/aeiqJw93qqU?si=7aboe3opLMslTlI2","_blank");
+}
+
+/* قلوب متحركة */
+for(let i=0;i<40;i++){
+    let heart=document.createElement("div");
+    heart.classList.add("small-heart");
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(5+Math.random()*5)+"s";
+    document.getElementById("finalPage").appendChild(heart);
+}
+
+</script>
+
+</body>
+</html>
